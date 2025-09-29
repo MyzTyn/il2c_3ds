@@ -1,0 +1,29 @@
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<PropertyGroup>
+		<!-- DevkitPro Path -->
+		<_IL2C_DevkitPro_ToolchainRootPath>C:\devkitPro</_IL2C_DevkitPro_ToolchainRootPath>
+		<_IL2C_3DS_ToolchainRootPath>C:\devkitPro\devkitARM</_IL2C_3DS_ToolchainRootPath>
+
+		<!-- Executable filename -->
+		<IL2CNativeExecutableFileName>$(IL2CAssemblyName).elf</IL2CNativeExecutableFileName>
+
+		<!-- Compiler -->
+		<IL2CNativeCompiler>$([System.IO.Path]::Combine('$(_IL2C_3DS_ToolchainRootPath)', 'bin', 'arm-none-eabi-gcc.exe'))</IL2CNativeCompiler>
+		<IL2CNativeArchiver>$([System.IO.Path]::Combine('$(_IL2C_3DS_ToolchainRootPath)', 'bin', 'arm-none-eabi-ar.exe'))</IL2CNativeArchiver>
+
+		<!-- Generic flags, adjust as needed -->
+		<IL2CNativeCompilerDefaultFlags>-pipe -g -Wall -Wno-unused -march=armv6k -mtune=mpcore -mfloat-abi=hard -mfpu=vfp</IL2CNativeCompilerDefaultFlags>
+		<IL2CNativeCompilerRequiredFlags>-D__3DS__ -D__IL2C__</IL2CNativeCompilerRequiredFlags>
+
+		<!-- Optional optimization flags -->
+		<_IL2C_3DS_DebugFlags>-O0</_IL2C_3DS_DebugFlags>
+		<_IL2C_3DS_ReleaseFlags>-O2</_IL2C_3DS_ReleaseFlags>
+
+		<!-- Include map -->
+		<IL2CNativeLinkingFlags>-specs=3dsx.specs -Wl,-Map,$(IL2CAssemblyName).map</IL2CNativeLinkingFlags>
+		<!-- 3ds libctru -->
+		<IL2CNativeLibPath>$(_IL2C_DevkitPro_ToolchainRootPath)\libctru\lib\libctru.a</IL2CNativeLibPath>
+	</PropertyGroup>
+
+</Project>

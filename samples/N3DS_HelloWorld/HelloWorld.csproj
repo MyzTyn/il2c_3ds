@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="..\..\src\IL2C.Build\build\IL2C.Build.props" />
+	<Import Project="..\..\src\IL2C.Runtime\build\IL2C.Runtime.props" />
+	<Import Project="..\..\misc\IL2C.Toolchain.3ds\IL2C.Toolchain.3ds.props" />
+
+	<!-- ====================================================== -->
+	
+	
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+
+	  <IL2CDebugInformation>CommentOnly</IL2CDebugInformation>
+	  <IL2CEnableParallelism>true</IL2CEnableParallelism>
+	  <IL2CBuildLogLevel>Information</IL2CBuildLogLevel>
+	  <IL2CBuildLaunchDebugger>false</IL2CBuildLaunchDebugger>
+	  <!-- <IL2CEnableNativeCompilation>False</IL2CEnableNativeCompilation> -->
+	  <!-- <IL2CNativeCompilerOptionalFlags></IL2CNativeCompilerOptionalFlags> -->
+	  <!-- <IL2CNativeCompilerOptimizingFlags>-Os</IL2CNativeCompilerOptimizingFlags> -->
+	  <!-- <IL2CNativeLinkingFlags>-s</IL2CNativeLinkingFlags> -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IL2C.Interop\IL2C.Interop.csproj" />
+  </ItemGroup>
+
+	<!-- ====================================================== -->
+
+	<Import Project="..\..\src\IL2C.Build\build\IL2C.Build.targets" />
+	<Import Project="..\..\src\IL2C.Runtime\build\IL2C.Runtime.targets" />
+	<Import Project="..\..\misc\IL2C.Toolchain.3ds\IL2C.Toolchain.3ds.targets" />
+	<PropertyGroup>
+		<IL2CBuildToolingDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)\..\..\src\IL2C.Build\bin\$(Configuration)\$(_IL2C_PlatformName)'))</IL2CBuildToolingDir>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+</Project>
